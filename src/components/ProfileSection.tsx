@@ -36,7 +36,7 @@ const ProfileSection: React.FC = () => (
           >
             Axynoxia
           </a>
-          , where I have delivered 8 client projects and 7 products. I build web and mobile apps, run them on Azure, AWS and Kubernetes, and automate their delivery with Terraform, Ansible and CI/CD.
+          , where I have delivered 8 client projects and build AxyCore, our multi-tenant operations platform. I build web and mobile apps, run them on Azure, AWS and Kubernetes, and automate their delivery with Terraform, Ansible and CI/CD.
         </m.p>
 
         <m.div {...fadeUp(0.24)} className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
