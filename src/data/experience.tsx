@@ -11,8 +11,9 @@ import {
   SiFortinet,
   SiAngular,
   SiDotnet,
-  SiNestjs,
   SiPostgresql,
+  SiGo,
+  SiCloudflare,
 } from "react-icons/si";
 import { MdSupportAgent, MdBackup } from "react-icons/md";
 import { VscAzure } from "react-icons/vsc";
@@ -71,9 +72,9 @@ export const experiences: Experience[] = [
       <>Lead a software engineering team delivering fixed-scope client projects: custom software, cloud &amp; DevOps, AI and intelligent automation, integrations and e-commerce.</>,
       <>Own the full delivery lifecycle on every engagement: scoping, architecture, full-stack build, cloud provisioning, CI/CD, observability and production operations.</>,
       <>Deliver client work such as a <Hl>Flutter app on the App Store and Google Play</Hl>, an event ticketing platform, Shopify storefronts, a lead generation site, an agency website and a real estate platform.</>,
-      <>Build and run Axynoxia products (ERP, Energie, GymOS, Tickets, CRM Leasing and Invoice) on <Hl>NestJS, Next.js, PostgreSQL and Redis</Hl> on one VPS, with a shared <Hl>Caddy</Hl> edge proxy in front.</>,
+      <>Build <Hl>AxyCore</Hl>, a multi-tenant operations platform in <Hl>Go, PostgreSQL, React 19 and React Native</Hl>, with row-level security, RBAC and audit logs, shipped as one isolated installation per client on hardened servers behind <Hl>Caddy</Hl> and Cloudflare Tunnel.</>,
     ],
-    tech: [t(FaReact, "React"), t(SiNestjs, "NestJS"), t(FaNodeJs, "Node.js"), t(FaDocker, "Docker Compose"), t(SiPostgresql, "PostgreSQL")],
+    tech: [t(SiGo, "Go"), t(FaReact, "React"), t(SiPostgresql, "PostgreSQL"), t(FaDocker, "Docker Compose"), t(SiCloudflare, "Cloudflare")],
   },
   {
     title: "Infrastructure Consultant",

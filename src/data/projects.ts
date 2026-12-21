@@ -8,15 +8,10 @@ import {
   FaDocker,
   FaPython,
   FaSolarPanel,
-  FaFileInvoiceDollar,
-  FaHandshake,
-  FaDumbbell,
   FaAngular,
   FaJava,
 } from "react-icons/fa";
 import {
-  SiNestjs,
-  SiPrisma,
   SiPostgresql,
   SiMongodb,
   SiFlutter,
@@ -32,19 +27,16 @@ import {
   SiRedux,
   SiChakraui,
   SiGreensock,
-  SiRedis,
-  SiTraefikproxy,
   SiExpress,
   SiNextdotjs,
   SiPrometheus,
   SiGrafana,
   SiFirebase,
   SiAstro,
-  SiThreedotjs,
   SiCloudflare,
-  SiCaddy,
   SiTailwindcss,
   SiSpringboot,
+  SiGo,
 } from "react-icons/si";
 
 export interface Tech {
@@ -62,7 +54,7 @@ export type ProjectCategory = "client" | "product" | "cloud" | "other";
 export const categories: { id: ProjectCategory | "all"; label: string }[] = [
   { id: "all", label: "All" },
   { id: "client", label: "Client work" },
-  { id: "product", label: "Axynoxia products" },
+  { id: "product", label: "Axynoxia product" },
   { id: "cloud", label: "Cloud & DevOps" },
   { id: "other", label: "Other" },
 ];
@@ -222,102 +214,25 @@ export const projects: Project[] = [
     status: "Client project",
   },
 
-  // Axynoxia products, as listed on axynoxia.com
+  // Axynoxia product
   {
-    title: "Axynoxia ERP",
+    title: "AxyCore",
     caseStudy: {
       problem:
-        "Small and mid-sized companies juggle separate tools for operations, finance and inventory, with no single view of the business.",
-      role: "Founder and lead engineer: product design, architecture, backend, deployment and operations.",
+        "Operations-heavy businesses run meals, stock, purchasing, deliveries and invoicing across separate tools, with no shared data and no audit trail.",
+      role: "Founder and lead engineer: product design, architecture, backend, web and mobile apps, deployment and operations.",
       approach: [
-        "NestJS, Prisma and PostgreSQL in a pnpm monorepo, with modules discovered and enabled per client.",
-        "Dedicated deployments per client, Redis for jobs and caching, Docker Compose behind Traefik.",
-        "MFA, role-based access, access requests, forced first-login password rotation and Argon2 hashing.",
+        "Go backend on PostgreSQL 18 with row-level security for tenant isolation, RBAC permissions and tamper-evident audit logs.",
+        "React 19 web app and a React Native (Expo) mobile app on a generated TypeScript SDK from an OpenAPI 3.1 contract.",
+        "One installation per client: two containers, encrypted backups with restore tests, hardened servers behind a Caddy proxy and Cloudflare Tunnel.",
       ],
-      result: "One ERP that each client gets in its own isolated deployment, with a public demo at erp.products.axynoxia.com.",
+      result: "A modular platform configured per client, with central-kitchen operations as its first use case.",
     },
-    image: "projects/axynoxia-erp.webp",
-    category: "product",
-    featured: true,
-    status: "Axynoxia product",
-    description:
-      "Modular ERP for operations, finance, inventory and reporting. NestJS, Prisma, PostgreSQL and Redis with dedicated client deployments, module discovery, MFA and RBAC. Each deployment runs on Docker Compose with Traefik, behind the shared Caddy edge.",
-    tech: [t(SiNestjs, "NestJS"), t(SiPrisma, "Prisma"), t(SiPostgresql, "PostgreSQL"), t(SiRedis, "Redis"), t(SiTraefikproxy, "Traefik")],
-    url: "https://erp.products.axynoxia.com",
-    domain: "erp.products.axynoxia.com",
-  },
-  {
-    title: "Axynoxia Energie",
-    image: "projects/axynoxia-energie.webp",
     category: "product",
     status: "Axynoxia product",
     description:
-      "EMS and SCADA/HMI demonstration for hybrid solar and battery plants, using simulated data: supervision, control and reporting across TypeScript domain, API, control and simulation services.",
-    tech: [t(FaSolarPanel, "PV + BESS / SCADA"), t(FaReact, "React"), t(SiTypescript, "TypeScript monorepo")],
-    url: "https://energie.products.axynoxia.com",
-    domain: "energie.products.axynoxia.com",
-  },
-  {
-    title: "Axynoxia GymOS",
-    image: "projects/axynoxia-gymos.webp",
-    category: "product",
-    status: "Axynoxia product",
-    description:
-      "Multi-tenant gym management SaaS: memberships and billing, class scheduling and bookings, member portal, front-desk kiosk and a public site per club, all from one Next.js app.",
-    tech: [t(SiNextdotjs, "Next.js"), t(SiTypescript, "TypeScript"), t(FaDumbbell, "Gym management")],
-    url: "https://gymos.products.axynoxia.com",
-    domain: "gymos.products.axynoxia.com",
-  },
-  {
-    title: "Axynoxia Tickets",
-    image: "projects/axynoxia-tickets.webp",
-    category: "product",
-    status: "Axynoxia product",
-    description:
-      "Event ticketing with QR entry control, ticket management and hosted Konnect payment. TypeScript pnpm monorepo with order expiry, concurrent refund handling and end to end tests.",
-    tech: [t(FaReact, "React + Vite"), t(SiTypescript, "TypeScript"), t(SiExpress, "API"), t(FaDocker, "Docker")],
-    url: "https://tickets.products.axynoxia.com",
-    domain: "tickets.products.axynoxia.com",
-  },
-  {
-    title: "Axynoxia CRM Leasing",
-    image: "projects/axynoxia-crm.webp",
-    category: "product",
-    status: "Axynoxia product",
-    description:
-      "CRM and lease contract management with a multi-tenant pipeline, IFRS 16/BCT oriented calculations, 10-role RBAC, Arabic RTL and financial report exports.",
-    tech: [t(FaHandshake, "CRM"), t(SiMongodb, "MongoDB"), t(FaReact, "React"), t(FaNodeJs, "Node.js")],
-    url: "https://crm-leasing.products.axynoxia.com",
-    domain: "crm-leasing.products.axynoxia.com",
-  },
-  {
-    title: "Axynoxia Invoice",
-    image: "projects/axynoxia-invoice.webp",
-    category: "product",
-    status: "Axynoxia product",
-    description:
-      "Multi-currency invoicing with the tax mentions accountants need: two factor authentication, PDF/Excel export, transactional email and Swagger API documentation.",
-    tech: [t(FaFileInvoiceDollar, "Invoicing"), t(FaReact, "React 19"), t(SiExpress, "Express"), t(SiMongodb, "MongoDB")],
-    url: "https://invoice.products.axynoxia.com",
-    domain: "invoice.products.axynoxia.com",
-  },
-  {
-    title: "Axynoxia Website",
-    image: "projects/axynoxia-website.webp",
-    category: "product",
-    description:
-      "Company site built with Astro, React and Three.js, with GSAP motion and a blog, deployed to Cloudflare Workers.",
-    tech: [t(SiAstro, "Astro"), t(FaReact, "React"), t(SiThreedotjs, "Three.js"), t(SiCloudflare, "Cloudflare Workers")],
-    url: "https://www.axynoxia.com",
-    domain: "axynoxia.com",
-  },
-  {
-    title: "Axynoxia Edge Proxy",
-    category: "cloud",
-    status: "Infrastructure",
-    description:
-      "Shared Caddy reverse proxy for every project on the Axynoxia VPS: one TLS terminator, automatic certificates and per-site routing over an internal Docker network.",
-    tech: [t(SiCaddy, "Caddy"), t(FaDocker, "Docker Compose"), t(FaServer, "VPS")],
+      "Multi-tenant operations platform: modules for production, stock, purchasing, deliveries, food safety and invoicing, with a web app and a mobile app. Go, PostgreSQL row-level security, RBAC, audit logs and one isolated installation per client.",
+    tech: [t(SiGo, "Go"), t(SiPostgresql, "PostgreSQL"), t(FaReact, "React 19"), t(FaMobileAlt, "React Native"), t(FaDocker, "Docker")],
   },
 
   // RFC and ESPRIT engineering
