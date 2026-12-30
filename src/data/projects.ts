@@ -1,289 +1,112 @@
-import type { IconType } from "react-icons";
-import {
-  FaReact,
-  FaNodeJs,
-  FaServer,
-  FaMobileAlt,
-  FaShoppingCart,
-  FaDocker,
-  FaPython,
-  FaSolarPanel,
-  FaAngular,
-  FaJava,
-} from "react-icons/fa";
-import {
-  SiPostgresql,
-  SiMongodb,
-  SiFlutter,
-  SiJenkins,
-  SiSonarqubeserver,
-  SiOpenstack,
-  SiTerraform,
-  SiTypescript,
-  SiShopify,
-  SiStripe,
-  SiSymfony,
-  SiPhp,
-  SiRedux,
-  SiChakraui,
-  SiGreensock,
-  SiExpress,
-  SiNextdotjs,
-  SiPrometheus,
-  SiGrafana,
-  SiFirebase,
-  SiAstro,
-  SiCloudflare,
-  SiTailwindcss,
-  SiSpringboot,
-  SiGo,
-} from "react-icons/si";
-
-export interface Tech {
-  icon: IconType;
-  label: string;
-}
-
 export interface ProjectLink {
   label: string;
   url: string;
 }
 
-export type ProjectCategory = "client" | "product" | "cloud" | "other";
-
-export const categories: { id: ProjectCategory | "all"; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "client", label: "Client work" },
-  { id: "product", label: "Axynoxia product" },
-  { id: "cloud", label: "Cloud & DevOps" },
-  { id: "other", label: "Other" },
-];
-
-export interface CaseStudy {
-  problem: string;
-  role: string;
-  approach: string[];
-  result: string;
-}
-
 export interface Project {
   title: string;
-  category: ProjectCategory;
-  /** Shown first, with a gold border. */
-  featured?: boolean;
-  /** Screenshot in public/, e.g. "projects/confortex.webp". */
-  image?: string;
-  /** Short case study shown on featured cards. */
-  caseStudy?: CaseStudy;
+  /** Who it was for, e.g. "Client work". */
+  context: string;
   description: string;
-  tech: Tech[];
-  /** Main live link, shown with its domain. */
-  url?: string;
-  domain?: string;
-  ios?: string;
-  android?: string;
-  /** Badge text; live projects without one show "Website / app". */
-  status?: string;
-  sources?: ProjectLink[];
+  tech: string[];
+  /** 960x600 screenshot or diagram in public/, e.g. "projects/confortex.webp". */
+  image: string;
+  /** Needed for diagrams; screenshots default to "<title> screenshot". */
+  imageAlt?: string;
+  links: ProjectLink[];
 }
 
-const t = (icon: IconType, label: string): Tech => ({ icon, label });
-
+/** Best first: the first four get the large cards. */
 export const projects: Project[] = [
   {
-    title: "QuickOps",
-    image: "projects/quickops.svg",
-    caseStudy: {
-      problem:
-        "Teams without DevOps specialists struggle to choose where an application should run and to set up the pipelines, infrastructure and monitoring around it.",
-      role: "Sole engineer on my RFC final year project: architecture, all five repositories and the demo environments.",
-      approach: [
-        "An LLM service reads a repository's structure, dependencies and runtime needs and recommends VM or Kubernetes.",
-        "Terraform and Ansible provision VMs; Kubernetes manifests deploy microservices to AKS.",
-        "Jenkins pipelines build, test, scan with SonarQube and publish to Nexus; Prometheus and Grafana watch the result.",
-      ],
-      result:
-        "A single platform that takes a Git repository to a running, monitored deployment, validated on a monolithic and a microservice MERN application.",
-    },
-    category: "cloud",
-    featured: true,
-    status: "RFC final year project",
-    description:
-      "DevOps as a Service platform combining React, Express, FastAPI and MongoDB. LLM repository analysis recommends VM or Kubernetes deployment, connected to Terraform, Ansible, Jenkins, AKS and monitoring.",
-    tech: [t(FaReact, "React"), t(FaPython, "FastAPI / LLM integration"), t(SiTerraform, "Terraform"), t(SiJenkins, "Jenkins")],
-    url: "https://github.com/tamim-hmizi/QuickOps-Frontend",
-    domain: "Public platform source",
-    sources: [
-      { label: "AI service", url: "https://github.com/tamim-hmizi/QuickOps-AI" },
-      { label: "Platform API", url: "https://github.com/tamim-hmizi/QuickOps-Backend" },
-      { label: "Infrastructure", url: "https://github.com/tamim-hmizi/QuickOps-IAC" },
-      { label: "Configuration", url: "https://github.com/tamim-hmizi/QuickOps-CAC" },
+    title: "bmoovd Ticketing",
+    context: "Client work",
+    image: "projects/bmoovd-ticketing.webp",
+    description: "FIFA World Cup 2026 ticket shop with online payments, signed QR tickets and camera check-in at the door.",
+    tech: ["Next.js", "Prisma", "MongoDB", "Stripe", "Mollie", "PayPal"],
+    links: [{ label: "bmoovd-shop.com", url: "https://bmoovd-shop.com" }],
+  },
+  {
+    title: "bmoovd app",
+    context: "Client work",
+    image: "projects/bmoovd.webp",
+    description: "Sports bar app for iOS and Android with table reservations and live scores.",
+    tech: ["Flutter", "Firebase", "Stripe"],
+    links: [
+      { label: "App Store", url: "https://apps.apple.com/de/app/bmoovd/id6736364332" },
+      { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.bmoovd.app" },
     ],
   },
-
-  // Client work delivered through Axynoxia
   {
-    title: "bmoovd Ticketing",
-    caseStudy: {
-      problem:
-        "A sports bar in Wolfsburg needed to sell premium seats for FIFA World Cup 2026 public viewings, with high traffic at release time and fast entry on match day.",
-      role: "Lead engineer through Axynoxia: architecture, full stack build, payments and deployment.",
-      approach: [
-        "Next.js 14 App Router with tRPC and strict TypeScript, MongoDB through Prisma.",
-        "Stripe, Mollie and PayPal checkout, with VAT invoices and PDF tickets sent by email.",
-        "Signed JWT QR codes checked by a camera scanner at the door, and role-based staff access.",
-      ],
-      result: "Fans buy seats online and staff check tickets in seconds at the entrance; the shop is live at bmoovd-shop.com.",
-    },
-    image: "projects/bmoovd-ticketing.webp",
-    category: "client",
-    featured: true,
-    description:
-      "Ticket shop for FIFA World Cup 2026 public viewing events in Wolfsburg. Next.js and tRPC with MongoDB/Prisma, Stripe, Mollie and PayPal checkout, signed QR tickets, camera check-in and emailed PDFs.",
-    tech: [t(SiNextdotjs, "Next.js 14"), t(SiTypescript, "tRPC / TypeScript"), t(SiMongodb, "MongoDB + Prisma"), t(SiStripe, "Stripe / Mollie / PayPal")],
-    url: "https://bmoovd-shop.com",
-    domain: "bmoovd-shop.com",
+    title: "AxyCore",
+    context: "Axynoxia product",
+    image: "projects/axycore.svg",
+    imageAlt: "AxyCore architecture: React web app and React Native mobile app, Go API, PostgreSQL with row-level security",
+    description: "Multi-tenant operations platform for stock, purchasing, deliveries and invoicing, with row-level security and audit logs.",
+    tech: ["Go", "PostgreSQL", "React", "React Native", "Docker"],
+    links: [{ label: "axynoxia.com", url: "https://www.axynoxia.com/#axycore" }],
   },
   {
-    title: "bmoovd",
-    image: "projects/bmoovd.webp",
-    category: "client",
-    description:
-      "Sports bar app on iOS and Android: programme, table reservations and live scores. Flutter with Firebase Auth, Firestore, Cloud Functions, Storage, Stripe and store release pipelines.",
-    tech: [t(SiFlutter, "Flutter"), t(SiFirebase, "Firebase"), t(SiStripe, "Stripe"), t(FaMobileAlt, "iOS + Android")],
-    ios: "https://apps.apple.com/de/app/bmoovd/id6736364332",
-    android: "https://play.google.com/store/apps/details?id=com.bmoovd.app",
+    title: "QuickOps",
+    context: "Final year project, RFC",
+    image: "projects/quickops.svg",
+    imageAlt: "QuickOps architecture: an LLM analyses a Git repository, then deploys to a VM or AKS with Jenkins and monitoring",
+    description: "DevOps platform where an LLM reads a Git repository, recommends VM or Kubernetes, and automates the deployment.",
+    tech: ["React", "Express", "FastAPI", "Terraform", "Ansible", "Jenkins", "AKS"],
+    links: [
+      { label: "Frontend", url: "https://github.com/tamim-hmizi/QuickOps-Frontend" },
+      { label: "Backend", url: "https://github.com/tamim-hmizi/QuickOps-Backend" },
+      { label: "AI", url: "https://github.com/tamim-hmizi/QuickOps-AI" },
+      { label: "Infrastructure", url: "https://github.com/tamim-hmizi/QuickOps-IAC" },
+    ],
   },
   {
-    title: "Roehrdanz Immobilien",
-    image: "projects/roehrdanz.webp",
-    category: "client",
-    status: "Preview",
-    description:
-      "Bilingual real estate platform with React, Express and MongoDB: listings, search filters, enquiries sent to the agent, employee portal, RBAC and dynamic SEO.",
-    tech: [t(SiMongodb, "MongoDB"), t(FaNodeJs, "Node.js"), t(FaReact, "React"), t(SiTypescript, "TypeScript")],
-    url: "https://rimmobilien-test.de/",
-    domain: "rimmobilien-test.de",
+    title: "Azure Stack Hub Monitoring",
+    context: "RFC",
+    image: "projects/azure-stack-monitoring.svg",
+    imageAlt: "Monitoring architecture: exporters read two Azure Stack Hub datacenters and feed Prometheus, dashboards and alerts",
+    description: "Live monitoring of 2 datacenters at 15-second resolution, with dashboards and alerts.",
+    tech: ["Python", "Prometheus", "Grafana", "Docker"],
+    links: [],
   },
   {
     title: "Confortex",
+    context: "Client work",
     image: "projects/confortex.webp",
-    category: "client",
-    description:
-      "Custom Shopify theme for a bedding brand: product collections, cart and payments, SEO editorial content, newsletter, delivery promotions and showroom information.",
-    tech: [t(SiShopify, "Shopify"), t(FaShoppingCart, "E-commerce")],
-    url: "https://confortex.shop",
-    domain: "confortex.shop",
+    description: "Custom Shopify store for a bedding brand, with collections, cart, payments and SEO content.",
+    tech: ["Shopify", "E-commerce"],
+    links: [{ label: "confortex.shop", url: "https://confortex.shop" }],
+  },
+  {
+    title: "Röhrdanz Immobilien",
+    context: "Client work, preview",
+    image: "projects/roehrdanz.webp",
+    description: "Bilingual real estate platform with listings, search filters, enquiries and an employee portal.",
+    tech: ["React", "TypeScript", "Node.js", "Express", "MongoDB"],
+    links: [{ label: "rimmobilien-test.de", url: "https://rimmobilien-test.de/" }],
   },
   {
     title: "Vie Sublime",
+    context: "Client work",
     image: "projects/vie-sublime.webp",
-    category: "client",
-    description:
-      "Custom Shopify theme for a furniture and home decor brand, built for a large catalog with collections for home, office, school and garden.",
-    tech: [t(SiShopify, "Shopify"), t(FaShoppingCart, "E-commerce")],
-    url: "https://viesublime.tn",
-    domain: "viesublime.tn",
+    description: "Custom Shopify theme for a furniture and home decor brand with a large catalog.",
+    tech: ["Shopify", "E-commerce"],
+    links: [{ label: "viesublime.tn", url: "https://www.viesublime.tn" }],
   },
   {
     title: "Digiqora Media",
+    context: "Client work",
     image: "projects/digiqora.webp",
-    category: "client",
-    description:
-      "Static Astro site for a content agency producing reels, brand video and photography. Fast on mobile, with click-to-load video, GSAP motion and Cloudflare Pages hosting.",
-    tech: [t(SiAstro, "Astro"), t(SiTailwindcss, "Tailwind CSS"), t(SiGreensock, "GSAP"), t(SiCloudflare, "Cloudflare Pages")],
-    url: "https://digiqora-media.pages.dev",
-    domain: "digiqora-media.pages.dev",
+    description: "Fast static site for a content agency, with click-to-load video and motion.",
+    tech: ["Astro", "Tailwind CSS", "GSAP", "Cloudflare Pages"],
+    links: [{ label: "digiqora-media.pages.dev", url: "https://digiqora-media.pages.dev" }],
   },
   {
     title: "Habiter Mieux",
+    context: "Client work",
     image: "projects/habiter-mieux.webp",
-    category: "client",
-    description:
-      "Solar lead generation site for the French market: trust-focused landing page, qualification funnel and automated confirmation emails, from visit to qualified lead in under a minute.",
-    tech: [t(FaReact, "React"), t(FaSolarPanel, "Solar / Energy")],
-    url: "https://habiter-mieux.info/",
-    domain: "habiter-mieux.info",
-  },
-  {
-    title: "OMHY Entertainment",
-    category: "client",
-    description:
-      "Media and administration platform for artists, groups, albums, songs, casting submissions, news and newsletters. React front end, Express/MongoDB API and Jenkins delivery.",
-    tech: [t(FaReact, "React"), t(SiChakraui, "Chakra UI"), t(SiGreensock, "GSAP"), t(SiJenkins, "Jenkins"), t(SiMongodb, "MongoDB")],
-    status: "Client project",
-  },
-
-  // Axynoxia product
-  {
-    title: "AxyCore",
-    caseStudy: {
-      problem:
-        "Operations-heavy businesses run meals, stock, purchasing, deliveries and invoicing across separate tools, with no shared data and no audit trail.",
-      role: "Founder and lead engineer: product design, architecture, backend, web and mobile apps, deployment and operations.",
-      approach: [
-        "Go backend on PostgreSQL 18 with row-level security for tenant isolation, RBAC permissions and tamper-evident audit logs.",
-        "React 19 web app and a React Native (Expo) mobile app on a generated TypeScript SDK from an OpenAPI 3.1 contract.",
-        "One installation per client: two containers, encrypted backups with restore tests, hardened servers behind a Caddy proxy and Cloudflare Tunnel.",
-      ],
-      result: "A modular platform configured per client, with central-kitchen operations as its first use case.",
-    },
-    category: "product",
-    status: "Axynoxia product",
-    description:
-      "Multi-tenant operations platform: modules for production, stock, purchasing, deliveries, food safety and invoicing, with a web app and a mobile app. Go, PostgreSQL row-level security, RBAC, audit logs and one isolated installation per client.",
-    tech: [t(SiGo, "Go"), t(SiPostgresql, "PostgreSQL"), t(FaReact, "React 19"), t(FaMobileAlt, "React Native"), t(FaDocker, "Docker")],
-  },
-
-  // RFC and ESPRIT engineering
-  {
-    title: "Enterprise Monitoring Platform",
-    category: "cloud",
-    description:
-      "RFC Azure Stack Hub monitoring for 2 datacenters: Dockerized Python/Flask exporters on the Admin APIs with OAuth2 service principals, Prometheus and Grafana dashboards and alerts for infrastructure and tenant VMs.",
-    tech: [t(SiPrometheus, "Prometheus"), t(SiGrafana, "Grafana"), t(FaPython, "Python"), t(FaDocker, "Docker")],
-  },
-  {
-    title: "DevOps CI/CD Hub",
-    category: "cloud",
-    description:
-      "ESPRIT Jenkins pipelines for Angular and Spring Boot applications, integrating SonarQube quality gates, Trivy scanning and Nexus artifact versioning.",
-    tech: [t(SiJenkins, "Jenkins"), t(SiSonarqubeserver, "SonarQube"), t(FaServer, "Nexus")],
-  },
-  {
-    title: "OpenStack Private Cloud Lab",
-    category: "cloud",
-    description:
-      "ESPRIT multi-node OpenStack lab with virtual networks, subnets, compute, storage, VPN connectivity and workload lifecycle, scaling and high availability exercises.",
-    tech: [t(SiOpenstack, "OpenStack"), t(SiTerraform, "Terraform"), t(FaServer, "Infrastructure")],
-  },
-  {
-    title: "MERN E-commerce",
-    category: "other",
-    description:
-      "React/Redux storefront and Express/MongoDB API with authentication, cart, favorites, categories, orders, inventory administration, uploads and metrics, in monolithic and microservice variants.",
-    tech: [t(SiMongodb, "MongoDB"), t(SiExpress, "Express"), t(FaReact, "React"), t(FaNodeJs, "Node.js"), t(SiRedux, "Redux")],
-  },
-  {
-    title: "New Journey",
-    category: "other",
-    description:
-      "Symfony/PHP immigration consulting application with consultation booking, administration, Doctrine persistence, authentication and Docker Compose configuration.",
-    tech: [t(SiSymfony, "Symfony"), t(SiPhp, "PHP"), t(FaServer, "Turbo/Stimulus")],
-  },
-  {
-    title: "Espro",
-    category: "other",
-    description:
-      "ESPRIT teacher management system with an Angular front end and a Spring Boot back end.",
-    tech: [t(FaAngular, "Angular"), t(SiSpringboot, "Spring Boot"), t(FaJava, "Java")],
-  },
-  {
-    title: "Bon Livraison",
-    category: "other",
-    description: "Delivery note management application with a React/Vite front end and an Express.js API.",
-    tech: [t(FaReact, "React"), t(SiExpress, "Express"), t(FaNodeJs, "Node.js")],
+    description: "Solar lead generation site for the French market, with a qualification form and automated emails.",
+    tech: ["React", "Lead generation"],
+    links: [{ label: "habiter-mieux.info", url: "https://habiter-mieux.info/" }],
   },
 ];
-
-export const isLive = (project: Project): boolean => Boolean(project.url || project.ios || project.android);

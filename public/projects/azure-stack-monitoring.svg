@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="t">
+  <title id="t">Monitoring architecture: exporters read two Azure Stack Hub datacenters and feed Prometheus, dashboards and alerts</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#eab308"/></marker>
+    <style>
+      .box{fill:#1f2937;stroke:#374151;stroke-width:2}
+      .hl{stroke:#eab308;stroke-width:3}
+      .k{font:700 24px "Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:2px;fill:#eab308}
+      .h{font:700 33px "Segoe UI",Helvetica,Arial,sans-serif;fill:#fff;text-anchor:middle}
+      .s{font:400 25px "Segoe UI",Helvetica,Arial,sans-serif;fill:#d1d5db;text-anchor:middle}
+      .ln{stroke:#eab308;stroke-width:3;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="960" height="600" fill="#0b0f17"/>
+  <text class="k" x="40" y="56">AZURE STACK HUB MONITORING</text>
+  <rect class="box" x="40" y="150" width="250" height="120" rx="14"/>
+  <text class="h" x="165" y="204">Datacenter 1</text>
+  <text class="s" x="165" y="240">Azure Stack Hub</text>
+  <rect class="box" x="40" y="370" width="250" height="120" rx="14"/>
+  <text class="h" x="165" y="424">Datacenter 2</text>
+  <text class="s" x="165" y="460">Azure Stack Hub</text>
+  <rect class="box" x="355" y="150" width="250" height="120" rx="14"/>
+  <text class="h" x="480" y="204">Exporters</text>
+  <text class="s" x="480" y="240">Python, Docker</text>
+  <rect class="box hl" x="355" y="370" width="250" height="120" rx="14"/>
+  <text class="h" x="480" y="424">Prometheus</text>
+  <text class="s" x="480" y="460">Every 15 seconds</text>
+  <rect class="box" x="670" y="150" width="250" height="120" rx="14"/>
+  <text class="h" x="795" y="204">Dashboards</text>
+  <text class="s" x="795" y="240">Grafana</text>
+  <rect class="box" x="670" y="370" width="250" height="120" rx="14"/>
+  <text class="h" x="795" y="424">Alerts</text>
+  <text class="s" x="795" y="460">Hosts, tenant VMs</text>
+  <path class="ln" d="M290 210H351"/>
+  <path class="ln" d="M290 430C330 430 315 245 351 240"/>
+  <path class="ln" d="M480 270V366"/>
+  <path class="ln" d="M605 410C645 400 630 220 666 210"/>
+  <path class="ln" d="M605 440H666"/>
+</svg>
