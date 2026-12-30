@@ -1,8 +1,10 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { experiences } from "../experience";
-import { categories, isLive, projects } from "../projects";
+import { projects } from "../projects";
+import { skills } from "../skills";
+import { render } from "../../entry-server";
 
 const publicDir = resolve(__dirname, "../../../public");
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -36,7 +38,7 @@ describe("experience", () => {
 
   it("never has two employers at once, apart from my own company", () => {
     const employed = experiences.filter(
-      (e) => !e.title.includes("Axynoxia") && !/Intern|Final Year Project/.test(e.title + (e.details ?? []).join(" "))
+      (e) => e.company !== "Axynoxia" && !/Intern|Final Year Project/.test(e.title)
     );
     const ranges = employed.map((e) => ({ title: e.title, range: parsePeriod(e.period) }));
     for (let i = 0; i < ranges.length; i++) {
@@ -50,14 +52,25 @@ describe("experience", () => {
   });
 
   it("has at most one current employer besides Axynoxia", () => {
-    const current = experiences.filter((e) => e.current && !e.title.includes("Axynoxia"));
+    const current = experiences.filter((e) => e.current && e.company !== "Axynoxia");
     expect(current.length).toBeLessThanOrEqual(1);
   });
+});
 
-  it("points every logo at a file that exists", () => {
-    for (const { logo } of experiences) {
-      expect(existsSync(resolve(publicDir, logo.file)), logo.file).toBe(true);
-    }
+describe("logos", () => {
+  it("exist for every role", () => {
+    for (const { logo } of experiences) expect(existsSync(resolve(publicDir, logo)), logo).toBe(true);
+  });
+});
+
+describe("structured data", () => {
+  it("describes a ProfilePage about one person", () => {
+    const html = readFileSync(resolve(publicDir, "../index.html"), "utf8");
+    const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "";
+    expect(JSON.parse(json)).toMatchObject({
+      "@type": "ProfilePage",
+      mainEntity: { "@type": "Person", name: "Tamim Hmizi" },
+    });
   });
 });
 
@@ -67,41 +80,41 @@ describe("projects", () => {
     expect(new Set(titles).size).toBe(titles.length);
   });
 
-  it("uses known categories", () => {
-    const ids = new Set(categories.map((c) => c.id));
-    for (const p of projects) expect(ids.has(p.category), p.title).toBe(true);
-  });
-
   it("links only over HTTPS", () => {
-    for (const p of projects) {
-      const links = [p.url, p.ios, p.android, ...(p.sources ?? []).map((s) => s.url)].filter(Boolean);
-      for (const link of links) expect(link, p.title).toMatch(/^https:\/\//);
-    }
+    const links = projects.flatMap((p) => p.links);
+    for (const { label, url } of links) expect(url, label).toMatch(/^https:\/\//);
   });
 
-  it("points every screenshot at a file that exists", () => {
-    for (const p of projects.filter((p) => p.image)) {
-      expect(existsSync(resolve(publicDir, p.image!)), p.image).toBe(true);
-    }
-  });
-
-  it("gives every featured project a full case study and an image", () => {
-    const featured = projects.filter((p) => p.featured);
-    expect(featured.length).toBeGreaterThan(0);
-    for (const p of featured) {
-      expect(p.image, p.title).toBeTruthy();
-      expect(p.caseStudy?.approach.length, p.title).toBeGreaterThan(0);
-    }
-  });
-
-  it("treats a project with a link or store listing as live", () => {
-    expect(isLive({ ...projects[0], url: undefined, ios: undefined, android: undefined })).toBe(false);
-    expect(isLive({ ...projects[0], url: "https://example.com" })).toBe(true);
+  it("gives every project an image that exists", () => {
+    for (const { image } of projects) expect(existsSync(resolve(publicDir, image)), image).toBe(true);
   });
 });
 
 describe("downloads", () => {
   it.each(["resume-en.pdf", "cv-fr.pdf"])("ships %s", (file: string) => {
     expect(existsSync(resolve(publicDir, file))).toBe(true);
+  });
+});
+
+describe("rendered page", () => {
+  const text = render().replace(/&amp;/g, "&");
+
+  it("contains the name, every role, project and skill group", () => {
+    const expected = [
+      "Tamim Hmizi</h1>",
+      ...experiences.flatMap((e) => [e.title, ...e.bullets]),
+      ...projects.flatMap((p) => [p.title, ...p.links.map((l) => l.url)]),
+      "Languages</h2>",
+      ...skills.map((s) => s.items),
+    ];
+    for (const item of expected) expect(text).toContain(item);
+  });
+
+  it("hides nothing from readers without JavaScript", () => {
+    expect(text).not.toMatch(/opacity:\s*0/);
+  });
+
+  it("does not link the retired booking page", () => {
+    expect(text.toLowerCase()).not.toContain("calendly");
   });
 });

@@ -1,6 +1,8 @@
 # Tamim Hmizi | Portfolio
 
-Personal portfolio for **Software Engineer | Cloud, DevOps & AI**, built with React 19, TypeScript, Vite 8, Tailwind CSS 4 and Framer Motion.
+Personal portfolio for **Software Engineer | Full Stack, Cloud & DevOps**, built with React 19, TypeScript, Vite 8 and Tailwind CSS 4.
+
+[![Tamim Hmizi, Software Engineer, Full Stack, Cloud and DevOps](public/og-image.png)](https://tamim-hmizi.github.io/Portfolio/)
 
 [Live portfolio](https://tamim-hmizi.github.io/Portfolio/) · [Resume (EN)](https://tamim-hmizi.github.io/Portfolio/resume-en.pdf) · [CV (FR)](https://tamim-hmizi.github.io/Portfolio/cv-fr.pdf)
 
@@ -17,12 +19,14 @@ Vite serves the site at `http://localhost:5173/Portfolio/`. The `/Portfolio/` ba
 
 ## Editing content
 
-* Projects: `src/data/projects.ts`. Live projects (with a URL or store link) are sorted first.
+* Projects: `src/data/projects.ts`.
 * Career entries: `src/data/experience.tsx`.
-* Languages: `src/components/ContactSection.tsx`.
-* Resumes: `documents/resume-en.tex` and `documents/cv-fr.tex`, then run `python3 scripts/build-resumes.py`. It builds only the full English and French PDFs. It requires pdfLaTeX and Poppler and checks the page limit, all project entries, contact and career text, embedded fonts and Unicode maps before replacing either PDF in `public/`.
+* Skills: `src/data/skills.ts`.
+* Education, languages and contact: `src/components/ContactSection.tsx`.
+* Title, description and structured data for search engines: `index.html`.
+* CVs and social card: edit the text in `scripts/build-documents.py` or `public/og-image.svg`, then run `python scripts/build-documents.py` on Windows with Google Chrome installed. It checks that each CV fits on one page before replacing the files in `public/`.
 
-The social card is `public/og-image.svg`. To regenerate `public/og-image.png`, run `node scripts/build-share-image.mjs` with the `sharp` package available to Node.
+`npm run build` also runs `scripts/prerender.mjs`, which writes the full page into `dist/index.html` so search engines and visitors without JavaScript get the content.
 
 ## Checks
 
@@ -31,22 +35,21 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
-python3 scripts/build-resumes.py --check
+python scripts/build-documents.py --check
 ```
 
-The tests in `src/data/__tests__` check the content itself: career periods are well formed, newest first and never show two employers at once; project titles are unique, links use HTTPS, and every screenshot, logo and resume PDF exists.
+The tests in `src/data/__tests__` check the content itself: career periods are well formed, newest first and never show two employers at once; project titles are unique, links use HTTPS, every project image, company logo and resume PDF exists, and the rendered page contains every role, project and skill.
 
 ## Publish
 
-Push to `main`. The [Deploy workflow](.github/workflows/deploy.yml) installs dependencies, fails on any `npm audit` finding, runs lint, typecheck, tests and build, then publishes `dist` to GitHub Pages. Pull requests run the same checks without deploying. Check the live page, the project filters, mobile navigation and both PDF downloads after each release.
+Push to `main`. The [Deploy workflow](.github/workflows/deploy.yml) installs dependencies, fails on any `npm audit` finding, runs lint, typecheck, tests and build, then publishes `dist` to GitHub Pages. Pull requests run the same checks without deploying. Check the live page, the mobile layout and both PDF downloads after each release.
 
 ## Structure
 
 * `src/components`: page sections and shared UI.
 * `src/data`: project and career content.
 * `src/lib`: small helpers.
-* `documents`: LaTeX sources for the resumes.
 * `public`: static files, published PDFs and images.
-* `scripts`: resume and social card builds.
+* `scripts`: CV, social card and prerender builds.
 
 Contact: [tamimhmizi@icloud.com](mailto:tamimhmizi@icloud.com).
